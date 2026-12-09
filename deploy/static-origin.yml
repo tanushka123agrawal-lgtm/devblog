@@ -1,0 +1,67 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: Private S3 origin and exact-key uploader policy for DevBlog. Deploy before creating the distribution, then update with its ID.
+Parameters:
+  DistributionId:
+    Type: String
+    Default: ""
+    AllowedPattern: "^[A-Z0-9]*$"
+    Description: Existing CloudFront distribution in this account; leave blank for initial bucket creation.
+Conditions:
+  HasDistribution: !Not [!Equals [!Ref DistributionId, ""]]
+Resources:
+  Assets:
+    Type: AWS::S3::Bucket
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        IgnorePublicAcls: true
+        BlockPublicPolicy: true
+        RestrictPublicBuckets: true
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault:
+              SSEAlgorithm: AES256
+      OwnershipControls:
+        Rules:
+          - ObjectOwnership: BucketOwnerEnforced
+  OriginRead:
+    Condition: HasDistribution
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref Assets
+      PolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Sid: AllowOnlyThisCloudFrontDistribution
+            Effect: Allow
+            Principal:
+              Service: cloudfront.amazonaws.com
+            Action: s3:GetObject
+            Resource: !Sub "${Assets.Arn}/*"
+            Condition:
+              StringEquals:
+                AWS:SourceArn: !Sub "arn:${AWS::Partition}:cloudfront::${AWS::AccountId}:distribution/${DistributionId}"
+  UploadAssets:
+    Type: AWS::IAM::ManagedPolicy
+    Properties:
+      Description: Put only the four DevBlog assets. Intended for a dedicated deployment role, not EC2.
+      PolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Sid: PutKnownDevBlogArtifacts
+            Effect: Allow
+            Action: s3:PutObject
+            Resource:
+              - !Sub "${Assets.Arn}/index.html"
+              - !Sub "${Assets.Arn}/styles.css"
+              - !Sub "${Assets.Arn}/app.js"
+              - !Sub "${Assets.Arn}/articles.js"
+Outputs:
+  BucketName:
+    Value: !Ref Assets
+  S3Origin:
+    Value: !GetAtt Assets.RegionalDomainName
+  UploadPolicyArn:
+    Value: !Ref UploadAssets

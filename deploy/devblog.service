@@ -1,0 +1,23 @@
+[Unit]
+Description=DevBlog signup API
+After=network.target
+
+[Service]
+Type=simple
+User=devblog
+Group=devblog
+WorkingDirectory=/opt/devblog
+Environment=DEVBLOG_DB=/var/lib/devblog/subscribers.sqlite3
+EnvironmentFile=/etc/devblog.env
+ExecStart=/opt/devblog/.venv/bin/gunicorn --bind 0.0.0.0:8000 --workers 2 --threads 2 'server:production_app()'
+StateDirectory=devblog
+StateDirectoryMode=0700
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

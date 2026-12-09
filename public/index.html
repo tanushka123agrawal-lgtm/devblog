@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="DevBlog: practical notes on building, shipping, and testing software.">
+  <title>DevBlog · The practical side of software</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" type="module"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="shell masthead">
+    <a class="brand" href="./" aria-label="DevBlog home"><span aria-hidden="true" class="brand-icon">⌘</span> DevBlog</a>
+    <nav aria-label="Main"><a href="#posts">Articles</a><a href="#newsletter">Newsletter</a></nav>
+  </header>
+  <main id="main" class="shell">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">The practical side of software</p>
+        <h1 id="hero-title">Notes from<br>the build.</h1>
+        <p>Short, hands-on guides for writing better code, testing the tricky bits, and making systems easier to run.</p>
+        <a class="cta" href="#posts">Explore the articles</a>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 420 300" fill="none">
+          <defs>
+            <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" stroke="#d9e1ff"/></pattern>
+          </defs>
+          <rect x="10" y="10" width="400" height="280" rx="18" fill="url(#grid)"/>
+          <path d="M68 232 L150 150 L208 190 L297 75 L352 106" stroke="#4255d4" stroke-width="3" stroke-dasharray="5 6" stroke-linecap="round"/>
+          <path d="M68 232 H165 V211 H244 V171 H297 V126 H352" stroke="#18243a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="68" cy="232" r="7" fill="#ff9675" stroke="#18243a" stroke-width="2"/>
+          <circle cx="150" cy="150" r="7" fill="#c3de70" stroke="#18243a" stroke-width="2"/>
+          <circle cx="208" cy="190" r="7" fill="#ff9675" stroke="#18243a" stroke-width="2"/>
+          <circle cx="297" cy="75" r="7" fill="#c3de70" stroke="#18243a" stroke-width="2"/>
+          <circle cx="352" cy="106" r="7" fill="#ff9675" stroke="#18243a" stroke-width="2"/>
+          <rect x="42" y="42" width="117" height="37" rx="6" fill="#19233b"/>
+          <text x="58" y="66" fill="#f7f8ff" font-size="15" font-family="monospace">build.log</text>
+          <rect x="280" y="232" width="93" height="35" rx="6" fill="#dce9ff" stroke="#18243a" stroke-width="2"/>
+          <text x="296" y="255" fill="#19233b" font-size="14" font-family="monospace">v1.0.0</text>
+        </svg>
+      </div>
+    </section>
+    <section id="posts" class="posts" aria-labelledby="post-title">
+      <p class="eyebrow">Field notes</p>
+      <h2 id="post-title">Latest articles</h2>
+      <noscript><p>Enable JavaScript to filter and read articles and use the newsletter form.</p></noscript>
+      <div id="filters" class="filters" role="group" aria-label="Filter articles by category"></div>
+      <p id="counts" class="count" aria-live="polite" aria-atomic="true"></p>
+      <div id="articles" class="articles"></div>
+    </section>
+    <section id="newsletter" class="newsletter" aria-labelledby="newsletter-title">
+      <div>
+        <p class="eyebrow">In your inbox</p>
+        <h2 id="newsletter-title">Follow the build.</h2>
+        <p>Try the demo newsletter signup. It stores your address but never sends email. Please use a test address.</p>
+      </div>
+      <form id="signup">
+        <label for="email">Email address</label>
+        <div class="form-row">
+          <input id="email" type="email" name="email" required maxlength="254" placeholder="you@example.com" autocomplete="email">
+          <button class="cta" type="submit">Sign up</button>
+        </div>
+        <p id="feedback" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+  <footer class="shell footer"><span>DevBlog · A working portfolio demo</span><a href="#main">Back to top</a></footer>
+</body>
+</html>
